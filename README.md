@@ -1,0 +1,36 @@
+# Kindred
+
+**Connection starts with being understood.**
+
+Kindred is an inclusive dating experience designed with transgender adults in mind. It puts identity, personal boundaries, thoughtful discovery, and meaningful connection at the center of dating.
+
+## Experience
+- Discover profiles and set age and distance preferences.
+- Like or pass, with mutual likes appearing in Matches.
+- View profiles, interests, and conversation prompts.
+- Continue conversations in a focused messaging interface.
+- Manage profile details and discovery preferences.
+- Responsive layout with keyboard-friendly controls.
+
+## Run locally
+Open index.html in a modern browser. No build step is required. For a local server, run python -m http.server 8000 and visit http://localhost:8000.
+
+## Technical status
+This repository currently contains a browser-based front end. Profile data and interactions use local sample data and browser storage. There is no production account system, server, cross-device synchronization, real user-to-user messaging, identity-verification provider, payment processor, or live moderation service connected. Do not enter real personal or sensitive information into this local build.
+
+## Product principles
+1. Respect names, pronouns, identity, and boundaries.
+2. Let members decide what to share and when.
+3. Treat safety, reporting, blocking, and moderation as essential.
+4. Encourage thoughtful connection rather than endless swiping.
+5. Make the experience accessible and comfortable across devices.
+
+## Structure
+- index.html: application
+- styles.css: visual system
+- app.js: interactions and local sample data
+- assets/kindred-mark.svg: brand mark
+- docs/: product, safety, and business requirements
+
+## Before public launch
+A real service requires secure authentication, a protected database, consent and privacy workflows, age assurance, reporting and blocking infrastructure, trained moderation, incident response, secure messaging, payment compliance, accessibility testing, and legal review. These are launch requirements, not features implied by this front end.
