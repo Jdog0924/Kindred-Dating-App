@@ -1,0 +1,9 @@
+{
+  "name": "kindred",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A browser-based inclusive dating experience prototype",
+  "scripts": {
+    "test": "node --test"
+  }
+}
