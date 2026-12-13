@@ -15,6 +15,16 @@ Kindred is an inclusive dating experience designed with transgender adults in mi
 ## Run locally
 Open index.html in a modern browser. No build step is required. For a local server, run python -m http.server 8000 and visit http://localhost:8000.
 
+## Checks
+
+Node.js 20 or newer is required to run the built-in tests:
+
+```bash
+npm test
+```
+
+The automated checks cover restoring saved profile details and discovery preferences, updating the owner profile labels, preserving the legacy profile-storage key, and recovering from malformed browser storage. These checks do not replace manual browser testing.
+
 ## Technical status
 This repository currently contains a browser-based front end. Profile data and interactions use local sample data and browser storage. There is no production account system, server, cross-device synchronization, real user-to-user messaging, identity-verification provider, payment processor, or live moderation service connected. Do not enter real personal or sensitive information into this local build.
 
