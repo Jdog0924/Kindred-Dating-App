@@ -5,7 +5,7 @@ import vm from "node:vm";
 
 const source = readFileSync(new URL("../app.js", import.meta.url), "utf8");
 
-function boot(seed = {}) {
+function boot(seed = {}, options = {}) {
   const fields = new Map(
     ["#my-name", "#pronouns", "#bio", "#distance", "#distance-label", "#min-age", "#max-age", "#visible", "#blur"]
       .map((key) => [key, { value: "", checked: false, textContent: "" }])
@@ -24,7 +24,7 @@ function boot(seed = {}) {
   const values = new Map(Object.entries(seed));
   const localStorage = {
     getItem: (key) => values.get(key) ?? null,
-    setItem: (key, value) => values.set(key, String(value)),
+    setItem: (key, value) => { if (options.failWrites) throw new Error("quota exceeded"); values.set(key, String(value)); },
     removeItem: (key) => values.delete(key)
   };
   const sandbox = { document, localStorage, window: {}, console };
@@ -85,4 +85,60 @@ test("recovers safely from malformed browser storage", () => {
   assert.equal(app.api.state.visible, true);
   assert.equal(app.api.state.profile.name, "Josiah Sutton");
   assert.equal(app.fields.get("#my-name").value, "Josiah Sutton");
+});
+
+test("sanitizes malformed and tampered browser state before rendering", () => {
+  const app = boot({
+    "kindred-data": JSON.stringify({
+      likes: [2, "999", {}, 2],
+      matches: "not-an-array",
+      passed: [3, 999],
+      history: [4, "bad"],
+      min: 0,
+      max: 120,
+      distance: 999,
+      view: "/admin",
+      chatId: 999,
+      messages: {
+        "2": [{ mine: true, text: "<script>not markup</script>" }, { mine: true, text: { html: true } }],
+        "999": [{ mine: true, text: "unknown profile" }]
+      },
+      profile: { name: { html: true }, pronouns: ["bad"], bio: "x".repeat(700) },
+      visible: "false",
+      blur: "true"
+    }),
+    "kindred-profile": JSON.stringify({ name: "<img src=x onerror=alert(1)>", pronouns: "they/them", bio: "Safe text" })
+  });
+
+  app.api.restore();
+
+  assert.deepEqual(Array.from(app.api.state.likes), [2]);
+  assert.deepEqual(Array.from(app.api.state.matches), []);
+  assert.deepEqual(Array.from(app.api.state.passed), [3]);
+  assert.deepEqual(Array.from(app.api.state.history), [4]);
+  assert.equal(app.api.state.min, 18);
+  assert.equal(app.api.state.max, 99);
+  assert.equal(app.api.state.distance, 100);
+  assert.equal(app.api.state.view, "discover");
+  assert.equal(app.api.state.chatId, null);
+  assert.deepEqual(app.api.state.messages[2], [{ mine: true, text: "<script>not markup</script>" }]);
+  assert.equal(app.api.state.messages[999], undefined);
+  assert.equal(app.api.state.profile.name, "<img src=x onerror=alert(1)>");
+  assert.equal(app.api.state.profile.pronouns, "they/them");
+  assert.equal(app.api.state.profile.bio, "Safe text");
+  assert.equal(app.api.state.visible, true);
+  assert.equal(app.api.state.blur, false);
+});
+
+test("bounds stored message history and recovers from browser storage quota errors", () => {
+  const app = boot({
+    "kindred-data": JSON.stringify({
+      messages: { "2": Array.from({ length: 250 }, (_, index) => ({ mine: true, text: "message " + index })) }
+    })
+  });
+  app.api.restore();
+  assert.equal(app.api.state.messages[2].length, 200);
+
+  const failing = boot({}, { failWrites: true });
+  assert.equal(failing.api.persist(), false);
 });
