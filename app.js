@@ -19,18 +19,62 @@ const people=[
 {"id":17,"name":"Sage","age":28,"city":"Covington","miles":8,"photo":"https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=900&auto=format&fit=crop&q=85","tags":["Mindful","Creative","Nature lover"],"bio":"I split my time between creative work, long walks, and finding quiet corners of the city. Looking for something sincere and unhurried.","interests":["Yoga","Nature","Ceramics","Tea"],"prompt":"A place with a view and nowhere else we need to be.","mutual":false},
 {"id":18,"name":"Parker","age":27,"city":"East Walnut Hills","miles":6,"photo":"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=900&auto=format&fit=crop&q=85","tags":["Curious","Food lover","Relaxed"],"bio":"I love exploring neighborhoods, trying recipes, and meeting people with different perspectives. A good laugh is always a plus.","interests":["Food","Architecture","Podcasts","Travel"],"prompt":"What's the best thing you've eaten this year?","mutual":false}];
 const $=s=>document.querySelector(s),state={view:"discover",likes:[],matches:[],passed:[],history:[],chatId:null,messages:{},min:18,max:99,distance:100,blur:false,visible:true,profile:{name:"Josiah Sutton",pronouns:"",bio:""}};
-function persist(){localStorage.setItem("kindred-data",JSON.stringify(state));localStorage.setItem("kindred-profile",JSON.stringify(state.profile))}
+function persist(){
+ try{
+  localStorage.setItem("kindred-data",JSON.stringify(state));
+  localStorage.setItem("kindred-profile",JSON.stringify(state.profile));
+  return true;
+ }catch(e){
+  try{toast("This browser could not save the latest changes. Clear some site storage and try again.")}catch(_){}
+  return false;
+ }
+}
 function restore(){
- try{const saved=JSON.parse(localStorage.getItem("kindred-data")||"{}");if(saved&&typeof saved==="object")Object.assign(state,saved)}catch(e){}
- try{const legacy=JSON.parse(localStorage.getItem("kindred-profile")||"{}");if(legacy&&typeof legacy==="object")state.profile={...state.profile,...legacy}}catch(e){}
- state.likes=Array.isArray(state.likes)?state.likes:[];
- state.matches=Array.isArray(state.matches)?state.matches:[];
- state.passed=Array.isArray(state.passed)?state.passed:[];
- state.history=Array.isArray(state.history)?state.history:[];
- state.messages=state.messages&&typeof state.messages==="object"?state.messages:{};
- state.profile=state.profile&&typeof state.profile==="object"?state.profile:{name:"Josiah Sutton",pronouns:"",bio:""};
- state.visible=state.visible!==false;
- state.blur=Boolean(state.blur);
+ let saved={};
+ try{
+  const parsed=JSON.parse(localStorage.getItem("kindred-data")||"{}");
+  if(parsed&&typeof parsed==="object"&&!Array.isArray(parsed))saved=parsed;
+ }catch(e){}
+ const validIds=value=>Array.isArray(value)?[...new Set(value.map(Number).filter(id=>Number.isInteger(id)&&people.some(person=>person.id===id)))].slice(0,people.length):[];
+ state.likes=validIds(saved.likes);
+ state.matches=validIds(saved.matches);
+ state.passed=validIds(saved.passed);
+ state.history=validIds(saved.history);
+ const numberInRange=(value,min,max,fallback)=>{
+  const number=Number(value);
+  return Number.isInteger(number)&&number>=min&&number<=max?number:fallback;
+ };
+ state.min=numberInRange(saved.min,18,99,18);
+ state.max=numberInRange(saved.max,18,99,99);
+ if(state.min>state.max){state.min=18;state.max=99;}
+ state.distance=numberInRange(saved.distance,5,100,100);
+ const validViews=new Set(["discover","likes","matches","messages","profile","subscriptions","safety","performance","profit"]);
+ state.view=validViews.has(saved.view)?saved.view:"discover";
+ state.chatId=Number.isInteger(Number(saved.chatId))&&people.some(person=>person.id===Number(saved.chatId))?Number(saved.chatId):null;
+ const restoredMessages={};
+ if(saved.messages&&typeof saved.messages==="object"&&!Array.isArray(saved.messages)){
+  for(const [key,items] of Object.entries(saved.messages)){
+   const id=Number(key);
+   if(!Number.isInteger(id)||!people.some(person=>person.id===id)||!Array.isArray(items))continue;
+   const clean=items.slice(-200).filter(message=>message&&typeof message==="object"&&!Array.isArray(message)&&typeof message.text==="string")
+    .map(message=>({mine:message.mine===true,text:message.text.slice(0,2000)}));
+   if(clean.length)restoredMessages[id]=clean;
+  }
+ }
+ state.messages=restoredMessages;
+ state.profile=saved.profile&&typeof saved.profile==="object"&&!Array.isArray(saved.profile)?saved.profile:{};
+ try{
+  const legacy=JSON.parse(localStorage.getItem("kindred-profile")||"{}");
+  if(legacy&&typeof legacy==="object"&&!Array.isArray(legacy))state.profile={...state.profile,...legacy};
+ }catch(e){}
+ const cleanText=(value,max)=>typeof value==="string"?value.trim().slice(0,max):"";
+ state.profile={
+  name:cleanText(state.profile.name,60),
+  pronouns:cleanText(state.profile.pronouns,40),
+  bio:cleanText(state.profile.bio,500)
+ };
+ state.visible=typeof saved.visible==="boolean"?saved.visible:true;
+ state.blur=typeof saved.blur==="boolean"?saved.blur:false;
 }
 function applyProfile(){
  const p=state.profile||{},name=(p.name||"").trim()||"Your name";
