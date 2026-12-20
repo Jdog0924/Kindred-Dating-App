@@ -62,7 +62,7 @@ function restore(){
   }
  }
  state.messages=restoredMessages;
- state.profile=saved.profile&&typeof saved.profile==="object"&&!Array.isArray(saved.profile)?saved.profile:{};
+ state.profile=saved.profile&&typeof saved.profile==="object"&&!Array.isArray(saved.profile)?saved.profile:{name:"Josiah Sutton",pronouns:"",bio:""};
  try{
   const legacy=JSON.parse(localStorage.getItem("kindred-profile")||"{}");
   if(legacy&&typeof legacy==="object"&&!Array.isArray(legacy))state.profile={...state.profile,...legacy};
