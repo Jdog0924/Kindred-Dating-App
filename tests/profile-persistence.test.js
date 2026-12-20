@@ -121,7 +121,7 @@ test("sanitizes malformed and tampered browser state before rendering", () => {
   assert.equal(app.api.state.distance, 100);
   assert.equal(app.api.state.view, "discover");
   assert.equal(app.api.state.chatId, null);
-  assert.deepEqual(app.api.state.messages[2], [{ mine: true, text: "<script>not markup</script>" }]);
+  assert.deepEqual(JSON.parse(JSON.stringify(app.api.state.messages[2])), [{ mine: true, text: "<script>not markup</script>" }]);
   assert.equal(app.api.state.messages[999], undefined);
   assert.equal(app.api.state.profile.name, "<img src=x onerror=alert(1)>");
   assert.equal(app.api.state.profile.pronouns, "they/them");
