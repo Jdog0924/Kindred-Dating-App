@@ -145,6 +145,7 @@ test("bounds stored message history and recovers from browser storage quota erro
 
 const kindredHtml = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const kindredCss = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
+const kindredMark = readFileSync(new URL("../assets/kindred-mark.svg", import.meta.url), "utf8");
 
 test("Kindred fonts are self-hosted with local license files", () => {
   const assets = [
@@ -169,5 +170,5 @@ test("Kindred keeps keyboard focus, reduced motion, and social metadata", () => 
 });
 
 test("Kindred avoids pastel rose accents and decorative gradients", () => {
-  assert.doesNotMatch(kindredCss, /#b78387|#f4e9e7|#f3e7e4|linear-gradient/i);
+  assert.doesNotMatch(kindredCss + kindredMark, /#b78387|#f4e9e7|#f3e7e4|linear-gradient|#d7a5a0|#8d667e/i);
 });
