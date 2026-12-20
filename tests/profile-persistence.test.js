@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync, statSync } from "node:fs";
 import vm from "node:vm";
 
 const source = readFileSync(new URL("../app.js", import.meta.url), "utf8");
@@ -141,4 +141,33 @@ test("bounds stored message history and recovers from browser storage quota erro
 
   const failing = boot({}, { failWrites: true });
   assert.equal(failing.api.persist(), false);
+});
+
+const kindredHtml = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const kindredCss = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
+
+test("Kindred fonts are self-hosted with local license files", () => {
+  const assets = [
+    "../assets/fonts/dm-sans/DMSans-Variable.ttf",
+    "../assets/fonts/dm-sans/OFL.txt",
+    "../assets/fonts/manrope/Manrope-Variable.ttf",
+    "../assets/fonts/manrope/OFL.txt",
+    "../social-preview.svg"
+  ];
+  for (const asset of assets) assert.ok(existsSync(new URL(asset, import.meta.url)), "Missing " + asset);
+  assert.ok(statSync(new URL(assets[0], import.meta.url)).size > 100000);
+  assert.ok(statSync(new URL(assets[2], import.meta.url)).size > 100000);
+  assert.doesNotMatch(kindredHtml + kindredCss, /fonts\\.googleapis\\.com|fonts\\.gstatic\\.com/i);
+});
+
+test("Kindred keeps keyboard focus, reduced motion, and social metadata", () => {
+  assert.match(kindredCss, /:focus-visible/);
+  assert.match(kindredCss, /prefers-reduced-motion/);
+  assert.match(kindredHtml, /property="og:image"/);
+  assert.match(kindredHtml, /summary_large_image/);
+  assert.match(kindredHtml, /Prototype preview/);
+});
+
+test("Kindred avoids pastel rose accents and decorative gradients", () => {
+  assert.doesNotMatch(kindredCss, /#b78387|#f4e9e7|#f3e7e4|linear-gradient/i);
 });
