@@ -41,3 +41,13 @@ This repository is a front-end implementation. Sample profiles, likes, matches, 
 - [ ] Age-assurance process reviewed
 - [ ] Vendor agreements and incident response plan in place
 - [ ] Privacy notice and community standards published
+
+
+## Third-party requests in the current prototype
+
+- The app serves DM Sans and Manrope from local repository assets with their OFL license files. It does not request Google Fonts.
+- Sample portrait images are loaded from `images.unsplash.com`. This sends normal connection metadata from the visitor's browser to Unsplash. The photos are demonstration content, not verified member photos.
+- The reviewed app source does not include an analytics SDK or advertising tracker.
+- Profile data, preferences, likes, matches, and demo messages are stored in browser local storage.
+
+The user-facing prototype notices are available at `/privacy.html`, `/terms.html`, and `/cookies.html`. They describe the demo only and are not a substitute for a legally reviewed production policy.
