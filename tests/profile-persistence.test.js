@@ -157,7 +157,7 @@ test("Kindred fonts are self-hosted with local license files", () => {
   for (const asset of assets) assert.ok(existsSync(new URL(asset, import.meta.url)), "Missing " + asset);
   assert.ok(statSync(new URL(assets[0], import.meta.url)).size > 100000);
   assert.ok(statSync(new URL(assets[2], import.meta.url)).size > 100000);
-  assert.doesNotMatch(kindredHtml + kindredCss, /fonts\\.googleapis\\.com|fonts\\.gstatic\\.com/i);
+  assert.doesNotMatch(kindredHtml + kindredCss, /fonts\.googleapis\\.com|fonts\.gstatic\\.com/i);
 });
 
 test("Kindred keeps keyboard focus, reduced motion, and social metadata", () => {
