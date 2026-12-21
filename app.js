@@ -55,7 +55,7 @@ function restore(){
   if(raw.length<=10000){const legacy=JSON.parse(raw);if(legacy&&typeof legacy==="object"&&!Array.isArray(legacy))state.profile=cleanProfile({...state.profile,...legacy})}
  }catch(e){}
 }
-function applyProfile()function applyProfile(){
+function applyProfile(){
  const p=state.profile||{},name=(p.name||"").trim()||"Your name";
  document.querySelectorAll("[data-owner-name]").forEach(el=>el.textContent=name);
  const initials=name.split(/\s+/).filter(Boolean).slice(0,2).map(part=>part[0]).join("").toUpperCase()||"Y";
