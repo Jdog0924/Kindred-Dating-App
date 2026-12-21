@@ -36,3 +36,12 @@ header{position:relative;z-index:20;gap:16px}
 .photo img{cursor:pointer}
 .photo img.is-blurred{filter:blur(12px)}
 @media(max-width:620px){.site-footer{align-items:flex-start;flex-direction:column}}
+
+.bar-chart .bar-32{height:32%}
+.bar-chart .bar-42{height:42%}
+.bar-chart .bar-48{height:48%}
+.bar-chart .bar-57{height:57%}
+.bar-chart .bar-69{height:69%}
+.bar-chart .bar-82{height:82%}
+.breakdown-track .profit-fill{width:82.9%}
+.breakdown-track .expense-fill{width:17.1%}
