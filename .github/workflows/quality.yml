@@ -29,5 +29,5 @@ jobs:
         if: ${{ hashFiles('tests/browser.mjs') != '' }}
         run: |
           npm install --no-save playwright
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
           node tests/browser.mjs
