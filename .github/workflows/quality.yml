@@ -23,11 +23,11 @@ jobs:
           node-version: 22
       - name: Check application syntax
         run: node --check app.js
-      - name: Run state, privacy, and security tests
+      - name: Run regression tests
         run: npm test
-      - name: Install Chromium for browser tests
+      - name: Install Chromium and run browser tests
+        if: ${{ hashFiles('tests/browser.mjs') != '' }}
         run: |
           npm install --no-save playwright
           npx playwright install --with-deps chromium
-      - name: Run browser security tests
-        run: node tests/browser.mjs
+          node tests/browser.mjs
