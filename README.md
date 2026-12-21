@@ -26,7 +26,7 @@ npm test
 The automated checks cover restoring saved profile details and discovery preferences, updating the owner profile labels, preserving the legacy profile-storage key, and recovering from malformed browser storage. These checks do not replace manual browser testing.
 
 ## Technical status
-This repository currently contains a browser-based front end. Profile data and interactions use local sample data and browser storage. There is no production account system, server, cross-device synchronization, real user-to-user messaging, identity-verification provider, payment processor, or live moderation service connected. Do not enter real personal or sensitive information into this local build.
+This repository currently contains a browser-based front end. Profile data and interactions use fictional local sample data and browser storage. Sample profile images load from the Unsplash CDN, which can receive IP and request metadata. Google Fonts, analytics, ad trackers, and cookies are not used. There is no production account system, server, cross-device synchronization, real user-to-user messaging, age or identity verification, payment processor, or live moderation service connected. The 18+ concept is not an age gate. Likes, matches, and messages are simulated and stored only in this browser. Do not enter real personal or sensitive information into this local build.
 
 ## Product principles
 1. Respect names, pronouns, identity, and boundaries.
@@ -44,3 +44,8 @@ This repository currently contains a browser-based front end. Profile data and i
 
 ## Before public launch
 A real service requires secure authentication, a protected database, consent and privacy workflows, age assurance, reporting and blocking infrastructure, trained moderation, incident response, secure messaging, payment compliance, accessibility testing, and legal review. These are launch requirements, not features implied by this front end.
+
+## Privacy and visual assets
+Privacy, terms, and browser-storage notices are linked from the app. They describe the current prototype, not a reviewed commercial service. Profile photos are loaded from images.unsplash.com; the repository does not yet contain a complete photographer-attribution and license register, so those rights must be checked before commercial use. Profile and message data are stored in localStorage and are not sent to a Kindred server.
+
+The app uses a system font stack rather than Google Fonts. Vercel response headers restrict scripts and styles to the same origin and allow profile images only from the Unsplash image host.
