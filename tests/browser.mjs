@@ -68,7 +68,7 @@ try {
   assert.match(await page.locator(".card .photo-placeholder").textContent(), /Q/);
   assert.match(await page.locator(".prototype-banner").textContent(), /fictional sample data/);
 
-  await page.locator('[data-view="messages"]').click();
+  await page.locator('.sidebar [data-view="messages"]').click();
   await page.locator("#chat").waitFor();
   assert.match(await page.locator("#chat").textContent(), /<img src=x onerror=window\.__kindredXss=1>/);
   assert.equal(await page.locator("#chat script, #chat img[onerror]").count(), 0);
