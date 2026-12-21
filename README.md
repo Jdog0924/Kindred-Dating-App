@@ -57,7 +57,7 @@ The app uses a system font stack rather than Google Fonts. Vercel response heade
 - The product concept is for adults 18 and older, but this prototype does not verify age or identity. It is not an age-assurance system and must not be used as a live dating service.
 - Profile fields, preferences, likes, simulated matches, and demo messages are stored in browser localStorage under `kindred-data` and `kindred-profile`. They are not sent to a Kindred backend.
 - Sample profile images load from images.unsplash.com. Those requests can disclose IP and request metadata to the image provider. The app uses a no-referrer policy and does not load Google Fonts, analytics, ad trackers, or cookies.
-- The current image records do not include a complete photographer-attribution and license register. Check individual image rights before commercial use or replace them with properly licensed, self-hosted assets.
+- The current 40-profile demo uses 18 Unsplash photos and local initial-based placeholders for the remaining profiles. The image records do not include a complete photographer-attribution and license register. Check individual image rights before commercial use or replace them with properly licensed, self-hosted assets.
 - Performance, profit, and subscription screens contain illustrative sample figures only. No subscription is created and no payment is processed.
 - Privacy, terms, and browser-storage notices are linked from the app. They are prototype notices, not legal review. A real launch needs an identified operator, contact details, age assurance, tested safety operations, and jurisdiction-specific legal review.
 - Vercel headers restrict scripts, styles, and network access to the same origin, with images allowed only from the app and Unsplash CDN.
