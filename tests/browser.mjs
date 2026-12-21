@@ -44,7 +44,7 @@ await page.addInitScript(() => {
   localStorage.setItem("kindred-data", JSON.stringify({
     likes: [2],
     matches: [2],
-    passed: [],
+    passed: Array.from({ length: 18 }, (_, index) => index + 1),
     history: [{ id: 2, kind: "like" }],
     chatId: 2,
     messages: { "2": [{ mine: true, text: "<img src=x onerror=window.__kindredXss=1>" }] },
@@ -64,6 +64,8 @@ await page.addInitScript(() => {
 try {
   await page.goto("http://127.0.0.1:" + address.port, { waitUntil: "networkidle" });
   await page.locator(".prototype-banner").waitFor();
+  await page.locator(".card .photo-placeholder").waitFor();
+  assert.match(await page.locator(".card .photo-placeholder").textContent(), /Q/);
   assert.match(await page.locator(".prototype-banner").textContent(), /fictional sample data/);
 
   await page.locator('[data-view="messages"]').click();
