@@ -117,7 +117,7 @@ test("sanitizes tampered local state and bounds saved profile and message data",
   assert.deepEqual(Array.from(app.api.state.likes), [2]);
   assert.deepEqual(Array.from(app.api.state.matches), []);
   assert.deepEqual(Array.from(app.api.state.passed), []);
-  assert.deepEqual(Array.from(app.api.state.history), [{ id: 2, kind: "like" }]);
+  assert.deepEqual(JSON.parse(JSON.stringify(app.api.state.history)), [{ id: 2, kind: "like" }]);
   assert.equal(app.api.state.chatId, null);
   assert.equal(app.api.state.messages[2].length, 1);
   assert.equal(app.api.state.messages[2][0].text, "<img src=x onerror=alert(1)>");
