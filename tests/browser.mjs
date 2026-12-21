@@ -84,6 +84,12 @@ try {
   assert.equal(await page.evaluate(() => window.__kindredXss), 0);
   assert.equal(await page.locator("[data-owner-name] svg").count(), 0);
 
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("http://127.0.0.1:" + address.port, { waitUntil: "networkidle" });
+  assert.equal(await page.locator(".mobile-nav").isVisible(), true);
+  const dimensions = await page.evaluate(() => ({ viewport: window.innerWidth, document: document.documentElement.scrollWidth }));
+  assert.ok(dimensions.document <= dimensions.viewport, "Kindred must not scroll horizontally on a 390px viewport.");
+
   assert.equal(await page.locator(".site-footer a").count(), 3);
   assert.deepEqual(fontRequests, [], "The app must not request Google-hosted fonts.");
   assert.deepEqual(pageErrors, [], "Kindred must not throw browser runtime errors.");
