@@ -29,7 +29,7 @@ function boot(seed = {}) {
   };
   const sandbox = { document, localStorage, window: {}, location: { origin: "https://kindred.test" }, URL, console };
   vm.createContext(sandbox);
-  vm.runInContext(source + "\nglobalThis.__kindredTest = { state, restore, persist, applyProfile, cleanText, cleanIds, cleanMessages, cleanHistory, escapeText, safePhoto };", sandbox);
+  vm.runInContext(source + "\nglobalThis.__kindredTest = { state, restore, persist, applyProfile, cleanText, cleanIds, cleanMessages, cleanHistory, escapeText, safePhoto, photoMarkup, people };", sandbox);
   return { api: sandbox.__kindredTest, fields, ownerNames, ownerInitials, values };
 }
 
@@ -143,4 +143,21 @@ test("only allows local or Unsplash profile image URLs", () => {
 test("handles browser storage write failures without crashing", () => {
   const app = boot({ "__failWrites": true });
   assert.equal(app.api.persist(), false);
+});
+
+
+test("provides 40 fictional adult profiles with unique IDs", () => {
+  const app = boot();
+  assert.equal(app.api.people.length, 40);
+  const ids = app.api.people.map((person) => person.id);
+  assert.equal(new Set(ids).size, 40);
+  assert.ok(app.api.people.every((person) => Number.isInteger(person.age) && person.age >= 18));
+});
+
+test("uses local initial placeholders when a demo profile has no photo", () => {
+  const app = boot();
+  const markup = app.api.photoMarkup({ id: 19, name: "Quinn", photo: "" }, "lazy", "person-photo");
+  assert.match(markup, /photo-placeholder/);
+  assert.match(markup, />Q<\/span>/);
+  assert.doesNotMatch(markup, /<img/);
 });
