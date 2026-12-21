@@ -45,3 +45,13 @@ header{position:relative;z-index:20;gap:16px}
 .bar-chart .bar-82{height:82%}
 .breakdown-track .profit-fill{width:82.9%}
 .breakdown-track .expense-fill{width:17.1%}
+
+.photo .photo-placeholder.card-photo{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;font-size:clamp(76px,12vw,118px);font-weight:750;letter-spacing:-.08em;color:#2e5067;cursor:pointer}
+.photo-placeholder.tone-1{background:#e9eef0}
+.photo-placeholder.tone-2{background:#e8e6df}
+.photo-placeholder.tone-3{background:#e2e8e8}
+.photo-placeholder.tone-4{background:#e6ece8}
+.photo-placeholder.tone-5{background:#e6e8ec}
+.photo-placeholder.tone-6{background:#ece9e3}
+.person .photo-placeholder.person-photo{width:74px;height:74px;flex:0 0 74px;border-radius:10px;display:grid;place-items:center;font-size:23px;font-weight:750;letter-spacing:-.04em;color:#2e5067}
+.modal .photo-placeholder.profile-modal-photo{width:100%;height:190px;margin-bottom:16px;border-radius:12px;display:grid;place-items:center;font-size:72px;font-weight:750;color:#2e5067}
