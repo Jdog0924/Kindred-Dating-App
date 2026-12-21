@@ -75,6 +75,7 @@ try {
   assert.equal(await page.evaluate(() => window.__kindredXss), 0);
 
   await page.locator(".profile-shortcut").click();
+  await page.locator(".profile-menu [data-view=\"settings\"]").click();
   await page.locator("#my-name").waitFor();
   assert.equal(await page.locator("#my-name").inputValue(), "<img src=x onerror=window.__kindredXss=1>");
   assert.equal(await page.locator("[data-owner-name]").first().textContent(), "<img src=x onerror=window.__kindredXss=1>");
