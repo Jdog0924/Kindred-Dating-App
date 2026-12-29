@@ -66,7 +66,8 @@ try {
   await page.locator(".prototype-banner").waitFor();
   await page.locator("#more").click();
   await page.locator("#block").click();
-  await page.locator('.sidebar [data-view="safety"]').click();
+  await page.locator(".profile-shortcut").click();
+  await page.locator('.profile-menu [data-view="safety"]').click();
   await page.locator("#blocked-profiles [data-unblock]").waitFor();
   assert.match(await page.locator("#blocked-profiles").textContent(),/Hidden in this browser demo/);
   await page.locator("#blocked-profiles [data-unblock]").click();
