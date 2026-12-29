@@ -74,7 +74,7 @@ function restore(){
    state.visible=saved.visible!==false;
    if(saved.profile&&typeof saved.profile==="object"&&!Array.isArray(saved.profile))state.profile=cleanProfile(saved.profile);
   }
- }catch(e){state.likes=[];state.matches=[];state.passed=[];state.history=[];state.chatId=null;state.messages={};}
+ }catch(e){state.likes=[];state.matches=[];state.passed=[];state.blocked=[];state.history=[];state.chatId=null;state.messages={};}
  try{
   const raw=localStorage.getItem("kindred-profile")||"{}";
   if(raw.length<=10000){const legacy=JSON.parse(raw);if(legacy&&typeof legacy==="object"&&!Array.isArray(legacy))state.profile=cleanProfile({...state.profile,...legacy})}
