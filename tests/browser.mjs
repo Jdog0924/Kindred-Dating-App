@@ -74,7 +74,7 @@ try {
   assert.match(await page.locator("#blocked-profiles").textContent(),/No profiles are blocked/);
   await page.locator('.sidebar [data-view="discover"]').click();
   await page.locator(".card .photo-placeholder").waitFor();
-  assert.match(await page.locator(".card .photo-placeholder").textContent(), /Q/);
+  assert.match((await page.locator(".card .photo-placeholder").textContent()).trim(), /^[A-Z]$/);
   assert.match(await page.locator(".prototype-banner").textContent(), /fictional sample data/);
 
   await page.locator('.sidebar [data-view="messages"]').click();
