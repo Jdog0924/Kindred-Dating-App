@@ -61,6 +61,9 @@ test("Profile and message rendering escapes dynamic text and validates photo ori
   assert.match(app, /function safePhoto\(value\)/);
   assert.match(app, /images\.unsplash\.com/);
   assert.match(app, /cleanMessages/);
+  assert.match(app, /state\.blocked=cleanIds\(saved\.blocked\)/);
+  assert.match(app, /data-unblock/);
+  assert.match(app, /does not block a real person/);
   assert.match(app, /cleanProfile/);
   assert.match(app, /function persist\(\)\{try\{/);
 });
