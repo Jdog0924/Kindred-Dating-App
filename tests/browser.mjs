@@ -64,8 +64,17 @@ await page.addInitScript(() => {
 try {
   await page.goto("http://127.0.0.1:" + address.port, { waitUntil: "networkidle" });
   await page.locator(".prototype-banner").waitFor();
+  await page.locator("#more").click();
+  await page.locator("#block").click();
+  await page.locator(".profile-shortcut").click();
+  await page.locator('.profile-menu [data-view="safety"]').click();
+  await page.locator("#blocked-profiles [data-unblock]").waitFor();
+  assert.match(await page.locator("#blocked-profiles").textContent(),/Hidden in this browser demo/);
+  await page.locator("#blocked-profiles [data-unblock]").click();
+  assert.match(await page.locator("#blocked-profiles").textContent(),/No profiles are blocked/);
+  await page.locator('.sidebar [data-view="discover"]').click();
   await page.locator(".card .photo-placeholder").waitFor();
-  assert.match(await page.locator(".card .photo-placeholder").textContent(), /Q/);
+  assert.match((await page.locator(".card .photo-placeholder").textContent()).trim(), /^[A-Z]$/);
   assert.match(await page.locator(".prototype-banner").textContent(), /fictional sample data/);
 
   await page.locator('.sidebar [data-view="messages"]').click();

@@ -29,7 +29,7 @@ function boot(seed = {}) {
   };
   const sandbox = { document, localStorage, window: {}, location: { origin: "https://kindred.test" }, URL, console };
   vm.createContext(sandbox);
-  vm.runInContext(source + "\nglobalThis.__kindredTest = { state, restore, persist, applyProfile, cleanText, cleanIds, cleanMessages, cleanHistory, escapeText, safePhoto, photoMarkup, people };", sandbox);
+  vm.runInContext(source + "\nglobalThis.__kindredTest = { state, restore, persist, applyProfile, cleanText, cleanIds, cleanMessages, cleanHistory, escapeText, safePhoto, photoMarkup, people, active };", sandbox);
   return { api: sandbox.__kindredTest, fields, ownerNames, ownerInitials, values };
 }
 
@@ -72,6 +72,15 @@ test("persists profile data in both the current state and legacy profile key", (
   assert.equal(saved.profile.name, "Alex Morgan");
   assert.equal(saved.visible, false);
   assert.equal(saved.distance, 40);
+});
+
+test("restores persistent blocked profile IDs and excludes them from discovery", () => {
+  const app = boot({ "kindred-data": JSON.stringify({ blocked: [2, 2, 999, "bad"] }) });
+  app.api.restore();
+  assert.deepEqual(Array.from(app.api.state.blocked), [2]);
+  assert.ok(!app.api.active().some((person) => person.id === 2));
+  app.api.persist();
+  assert.deepEqual(JSON.parse(app.values.get("kindred-data")).blocked, [2]);
 });
 
 test("recovers safely from malformed browser storage", () => {

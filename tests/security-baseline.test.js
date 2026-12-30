@@ -56,11 +56,14 @@ test("Vercel headers restrict scripts, styles, and network access", async () => 
 });
 
 test("Profile and message rendering escapes dynamic text and validates photo origins", async () => {
-  const app = await read("app.js");
+  const [app, html] = await Promise.all([read("app.js"), read("index.html")]);
   assert.match(app, /function escapeText\(s\)\{s=typeof s==="string"\?s:""/);
   assert.match(app, /function safePhoto\(value\)/);
   assert.match(app, /images\.unsplash\.com/);
   assert.match(app, /cleanMessages/);
+  assert.match(app, /state\.blocked=cleanIds\(saved\.blocked\)/);
+  assert.match(app, /data-unblock/);
+  assert.match(html, /does not block a real person/);
   assert.match(app, /cleanProfile/);
   assert.match(app, /function persist\(\)\{try\{/);
 });
