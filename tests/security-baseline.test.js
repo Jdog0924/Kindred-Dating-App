@@ -67,3 +67,10 @@ test("Profile and message rendering escapes dynamic text and validates photo ori
   assert.match(app, /cleanProfile/);
   assert.match(app, /function persist\(\)\{try\{/);
 });
+
+test("Public demo does not ship an owner profit or performance dashboard", async () => {
+  const [html, app] = await Promise.all([read("index.html"), read("app.js")]);
+  assert.doesNotMatch(html, /id="(?:profit|performance)"|data-view="(?:profit|performance)"|Josiah Sutton/);
+  assert.doesNotMatch(app, /renderProfit|Josiah Sutton/);
+  assert.match(html, /role="dialog" aria-modal="true"/);
+});

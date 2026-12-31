@@ -59,3 +59,15 @@ header{position:relative;z-index:20;gap:16px}
 
 /* Local-only blocked demo profile list */
 .blocked-list{display:grid;gap:8px;margin-top:14px}.blocked-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px;border:1px solid var(--line);border-radius:10px}.blocked-row span{display:grid;gap:3px}.blocked-row small{color:var(--muted);font-size:12px}.blocked-row .secondary{flex:none}
+/* Discovery uses slate and oat with a warm red action accent. */
+:root{--accent:#264b65;--muted:#586771;--soft:#e6edf0;--rose:#af4652;--focus:#215f83}
+body{background:radial-gradient(ellipse at 25% 0%,#fffaf2,var(--bg) 65%)}
+.card,.profile-hero,.profile-menu{box-shadow:0 12px 30px rgba(60,48,37,.075)}
+.round.like{background:var(--rose);color:#fff;border-color:var(--rose)}
+.nav,.primary,.secondary,.round,.undo,.filter{transition:background-color 160ms ease,border-color 160ms ease,transform 160ms ease}
+button:not(:disabled):active{transform:scale(.96)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.mobile-nav button.active{color:var(--accent);font-weight:750;background:var(--soft);border-radius:8px}
+.photo-visual{object-fit:cover}
+.overlay .modal{max-height:calc(100dvh - 32px);overflow-y:auto}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
