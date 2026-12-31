@@ -92,8 +92,8 @@ test("recovers safely from malformed browser storage", () => {
   assert.deepEqual(Array.from(app.api.state.likes), []);
   assert.deepEqual(Array.from(app.api.state.matches), []);
   assert.equal(app.api.state.visible, true);
-  assert.equal(app.api.state.profile.name, "Josiah Sutton");
-  assert.equal(app.fields.get("#my-name").value, "Josiah Sutton");
+  assert.equal(app.api.state.profile.name, "Demo member");
+  assert.equal(app.fields.get("#my-name").value, "Demo member");
 });
 
 
